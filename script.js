@@ -1,5 +1,40 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
+const themeToggle = document.querySelector('.theme-toggle');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+let savedTheme = 'dark';
+try {
+  const storedTheme = localStorage.getItem('inayat-portfolio-theme');
+  if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
+} catch {
+  // The theme switch still works when browser storage is unavailable.
+}
+
+document.documentElement.dataset.theme = savedTheme;
+
+function updateThemeControl(theme) {
+  const lightTheme = theme === 'light';
+  const label = lightTheme ? 'Switch to dark theme' : 'Switch to light theme';
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.setAttribute('title', label);
+  themeToggle.setAttribute('aria-pressed', String(lightTheme));
+  themeToggle.querySelector('span').textContent = lightTheme ? '☾' : '☼';
+  themeColorMeta.setAttribute('content', lightTheme ? '#f7f5f2' : '#111111');
+}
+
+updateThemeControl(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nextTheme;
+  updateThemeControl(nextTheme);
+  try {
+    localStorage.setItem('inayat-portfolio-theme', nextTheme);
+  } catch {
+    // Keep the selected theme for this page view if storage is unavailable.
+  }
+});
 
 function closeMenu() {
   menuToggle.setAttribute('aria-expanded', 'false');
