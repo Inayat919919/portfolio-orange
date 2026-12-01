@@ -152,13 +152,19 @@ function answerPortfolioQuestion(rawQuestion) {
   const has = (...terms) => terms.some((term) => term.includes(' ') ? question.includes(term) : words.has(term));
 
   if (has('hello', 'hi', 'hey', 'good morning', 'good evening')) {
-    return 'Hi! I can answer common questions about the portfolio. Try asking about skills, projects, education, the certificate, the CV, or contact details.';
+    return 'Hi! I can answer common questions about the portfolio. Try asking about skills, projects, education, the certificates, recommendation letter, CV, or contact details.';
   }
   if (has('what can you answer', 'what can i ask', 'help', 'topics')) {
-    return 'I can answer about Inayat’s public portfolio: background, education, internships, certificate and scorecard, skills, projects, CV, and contact links.';
+    return 'I can answer about Inayat’s public portfolio: background, education, internships, certificates, recommendation letter and scorecard, skills, projects, CV, and contact links.';
+  }
+  if (has('code alpha', 'codealpha') && has('certificate', 'completion')) {
+    return 'The Code Alpha virtual internship was in Full Stack Web Development and ran from November 1 to 30, 2026. Its completion certificate and letter of recommendation are linked in About under Internship.';
+  }
+  if (has('recommendation letter', 'letter of recommendation', 'lor', 'recommendation')) {
+    return 'The Code Alpha letter of recommendation can be viewed in the About section under Internship.';
   }
   if (has('certificate', 'certificates', 'scorecard', 'datheon', 'certification')) {
-    return 'Inayat completed a Full Stack Web Development Internship with Datheon on November 11, 2026. The certificate and scorecard links are in the About section.';
+    return 'The About section links to the Code Alpha completion certificate and recommendation letter, plus the Datheon internship certificate and scorecard.';
   }
   if (has('resume', 'résumé', 'cv', 'curriculum vitae')) {
     return 'You can download Inayat’s CV from the About section using the Download CV button.';
@@ -186,7 +192,7 @@ function answerPortfolioQuestion(rawQuestion) {
   }
   if (has('thank', 'thanks')) return 'You’re welcome! Ask me about another part of the portfolio.';
 
-  return 'I’m a free portfolio FAQ, so I only answer common questions about information on this page. Try asking about skills, projects, education, the internship certificate, CV, or contact details.';
+  return 'I’m a free portfolio FAQ, so I only answer common questions about information on this page. Try asking about skills, projects, education, internship certificates, recommendation letter, CV, or contact details.';
 }
 
 function sendPortfolioQuestion(rawQuestion) {
