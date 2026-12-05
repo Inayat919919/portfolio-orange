@@ -13,13 +13,16 @@ try {
 
 document.documentElement.dataset.theme = savedTheme;
 
+const sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
 function updateThemeControl(theme) {
   const lightTheme = theme === 'light';
   const label = lightTheme ? 'Switch to dark theme' : 'Switch to light theme';
   themeToggle.setAttribute('aria-label', label);
   themeToggle.setAttribute('title', label);
   themeToggle.setAttribute('aria-pressed', String(lightTheme));
-  themeToggle.querySelector('span').textContent = lightTheme ? '☾' : '☼';
+  themeToggle.innerHTML = lightTheme ? moonIcon : sunIcon;
   themeColorMeta.setAttribute('content', lightTheme ? '#f7f5f2' : '#111111');
 }
 
@@ -88,7 +91,7 @@ const caseStudies = {
     title: 'Developer Portfolio',
     description: 'A responsive portfolio for presenting Inayat’s background, technical toolkit, and project work. This version uses a dark palette with orange accents, a mobile navigation menu, and accessible section links.',
     stack: ['HTML5', 'CSS3', 'JavaScript'],
-    note: 'Status: portfolio site. Add a public URL after deployment.',
+    note: 'Live at personal-portfolio-i919s.netlify.app and open-sourced on GitHub.',
   },
 };
 

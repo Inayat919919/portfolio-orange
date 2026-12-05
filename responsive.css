@@ -49,7 +49,7 @@
 .contact-section { display: block; }
 .contact-intro { margin-bottom: 28px; }
 .contact-form { padding: 20px; }
-.site-footer { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 20px; }
+.site-footer { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 20px 88px; }
 .site-footer > p:first-of-type { order: 3; }
 .footer-socials { justify-content: end; }
 .copyright { text-align: right; }
@@ -84,7 +84,7 @@
   .contact-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 40px; }
   .contact-intro { margin-bottom: 0; }
   .contact-form { padding: 22px; }
-  .site-footer { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 18px; padding-block: 0; }
+  .site-footer { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 18px; padding-block: 24px 84px; }
   .site-footer > p:first-of-type { order: initial; }
   .copyright { text-align: left; }
 }
